@@ -1,5 +1,5 @@
 import express, { Application, NextFunction, Request, Response } from 'express'
-import { Book_Routes } from './app/Routes/routes';
+import { Book_Routes, Borrow_Routes } from './app/Routes/routes';
 import cors from 'cors';
 
 const app:Application = express();
@@ -9,6 +9,7 @@ app.use(express.json());
 app.use(cors());
 
 app.use('/',Book_Routes);
+app.use('/',Borrow_Routes);
 
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
   if (err instanceof SyntaxError && "body" in err) {

@@ -1,3 +1,4 @@
+import { Model } from "mongoose";
 
 
 export interface BookInterface {
@@ -11,4 +12,6 @@ export interface BookInterface {
 }
 
 
- 
+ export interface check_interface extends Model<BookInterface> {
+       decrementCopies(bookId: string, quantity: number): Promise<BookInterface | null>;
+}
