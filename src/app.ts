@@ -8,8 +8,8 @@ const app:Application = express();
 app.use(express.json());
 app.use(cors());
 
-app.use('/',Book_Routes);
-app.use('/',Borrow_Routes);
+app.use('/api',Book_Routes);
+app.use('/api',Borrow_Routes);
 
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
   if (err instanceof SyntaxError && "body" in err) {
