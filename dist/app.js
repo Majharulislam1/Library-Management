@@ -9,8 +9,8 @@ const cors_1 = __importDefault(require("cors"));
 const app = (0, express_1.default)();
 app.use(express_1.default.json());
 app.use((0, cors_1.default)());
-app.use('/', routes_1.Book_Routes);
-app.use('/', routes_1.Borrow_Routes);
+app.use('/api', routes_1.Book_Routes);
+app.use('/api', routes_1.Borrow_Routes);
 app.use((err, req, res, next) => {
     if (err instanceof SyntaxError && "body" in err) {
         return res.status(400).json({
@@ -22,6 +22,8 @@ app.use((err, req, res, next) => {
     next(err);
 });
 app.get('/', (req, res) => {
-    res.send("Library management website");
+    res.status(200).json({
+        "message": "successfully Library Management Backend Running"
+    });
 });
 exports.default = app;

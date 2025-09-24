@@ -23,7 +23,9 @@ app.use((err: any, req: Request, res: Response, next: NextFunction) => {
 });
 
 app.get('/',(req:Request,res:Response)=>{
-     res.send("Library management website");
+     res.status(200).json({
+       "message" : "successfully Library Management Backend Running"
+     });
 })
 
 
